@@ -104,7 +104,7 @@ class CourseGridByCategory extends StatelessWidget {
   Widget _buildCourseCard(BuildContext context, CourseItem course) {
     return AppCard(
       onTap: () {
-        context.push('/course/${course.id}');
+        context.push('/course-intro/${course.id}');
       },
       padding: EdgeInsets.zero,
       child: Column(

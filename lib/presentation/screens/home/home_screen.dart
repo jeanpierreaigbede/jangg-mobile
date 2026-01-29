@@ -1,18 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
+import '../../../core/providers/auth_provider.dart';
 import '../widgets/search_bar_widget.dart';
-import '../widgets/featured_courses_carousel.dart';
 import '../widgets/categories_section.dart';
-import '../widgets/course_grid_by_category.dart';
-import '../widgets/testimonials_section.dart';
+import '../widgets/continue_watching_section.dart';
+import '../widgets/trending_courses_section.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final authState = ref.watch(authProvider);
+    final userName = authState.userName ?? 'Guest';
+
     return Scaffold(
       backgroundColor: AppColors.background,
       extendBody: true,
@@ -33,14 +38,12 @@ class HomeScreen extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.notifications_outlined),
             onPressed: () {
-              // Navigate to notifications
               context.push('/notifications');
             },
           ),
           IconButton(
             icon: const Icon(Icons.chat_bubble_outline),
             onPressed: () {
-              // Navigate to chatbot
               context.push('/chatbot');
             },
           ),
@@ -51,34 +54,48 @@ class HomeScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Welcome Section
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Welcome $userName',
+                    style: GoogleFonts.montserrat(
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
             // Search Bar
             Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               child: SearchBarWidget(
                 onSearch: (query) {
-                  // Handle search
                   print('Search: $query');
                 },
               ),
             ),
-
-            // Featured Courses Carousel
-            const FeaturedCoursesCarousel(),
 
             const SizedBox(height: 24),
 
             // Categories Section
             const CategoriesSection(),
 
-            const SizedBox(height: 24),
+            const SizedBox(height: 32),
 
-            // Course Grids by Category
-            const CourseGridByCategory(),
+            // Continue Watching Section
+            const ContinueWatchingSection(),
 
-            const SizedBox(height: 24),
+            const SizedBox(height: 32),
 
-            // Testimonials Section
-            const TestimonialsSection(),
+            // Trending Now Section
+            const TrendingCoursesSection(),
 
             const SizedBox(height: 100), // Space for bottom navigation
           ],

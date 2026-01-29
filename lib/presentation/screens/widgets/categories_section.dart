@@ -7,10 +7,10 @@ class CategoriesSection extends StatelessWidget {
 
   // Mock categories data
   final List<Category> _categories = const [
-    Category(id: '1', name: 'AI Basics', icon: Icons.psychology),
-    Category(id: '2', name: 'Business', icon: Icons.business),
-    Category(id: '3', name: 'Marketing', icon: Icons.campaign),
-    Category(id: '4', name: 'Finance', icon: Icons.account_balance),
+    Category(id: '1', name: 'UI/UX', icon: Icons.design_services),
+    Category(id: '2', name: 'Machine Learning', icon: Icons.psychology),
+    Category(id: '3', name: 'Crypto', icon: Icons.currency_bitcoin),
+    Category(id: '4', name: 'Programming', icon: Icons.code),
   ];
 
   @override
@@ -31,7 +31,8 @@ class CategoriesSection extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         SizedBox(
-          height: 100,
+          // Légèrement plus haut pour éviter l'overflow vertical de la carte
+          height: 120,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -109,6 +110,7 @@ class Category {
     required this.icon,
   });
 }
+
 
 
 

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../presentation/screens/splash/splash_screen.dart';
-import '../../presentation/screens/onboarding/onboarding_screen.dart';
+import '../../presentation/screens/onboarding/welcome_onboarding_screen.dart';
+import '../../presentation/screens/onboarding/personalize_onboarding_screen.dart';
 import '../../presentation/screens/auth_choice/auth_choice_screen.dart';
 import '../../presentation/screens/home/home_screen.dart';
 import '../../presentation/screens/main_layout/main_layout.dart';
@@ -17,6 +18,9 @@ import '../../presentation/screens/course_detail/course_detail_screen.dart';
 import '../../presentation/screens/chatbot/chatbot_screen.dart';
 import '../../presentation/screens/profile/edit_profile_screen.dart';
 import '../../presentation/screens/auth/change_password_screen.dart';
+import '../../presentation/screens/course_intro/course_intro_screen.dart';
+import '../../presentation/screens/course_overview/course_overview_screen.dart';
+import '../../presentation/screens/payment/payment_screen.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
@@ -30,7 +34,12 @@ class AppRouter {
       GoRoute(
         path: '/onboarding',
         name: 'onboarding',
-        builder: (context, state) => const OnboardingScreen(),
+        builder: (context, state) => const WelcomeOnboardingScreen(),
+      ),
+      GoRoute(
+        path: '/onboarding-personalize',
+        name: 'onboarding-personalize',
+        builder: (context, state) => const PersonalizeOnboardingScreen(),
       ),
       GoRoute(
         path: '/auth-choice',
@@ -100,6 +109,22 @@ class AppRouter {
         builder: (context, state) => const NotificationsScreen(),
       ),
       GoRoute(
+        path: '/course-intro/:courseId',
+        name: 'course-intro',
+        builder: (context, state) {
+          final courseId = state.pathParameters['courseId']!;
+          return CourseIntroScreen(courseId: courseId);
+        },
+      ),
+      GoRoute(
+        path: '/course-overview/:courseId',
+        name: 'course-overview',
+        builder: (context, state) {
+          final courseId = state.pathParameters['courseId']!;
+          return CourseOverviewScreen(courseId: courseId);
+        },
+      ),
+      GoRoute(
         path: '/course/:courseId',
         name: 'course-detail',
         builder: (context, state) {
@@ -122,6 +147,21 @@ class AppRouter {
         name: 'change-password',
         builder: (context, state) => const ChangePasswordScreen(),
       ),
+      GoRoute(
+        path: '/payment/:courseId/:videoId',
+        name: 'payment',
+        builder: (context, state) {
+          final courseId = state.pathParameters['courseId']!;
+          final videoId = state.pathParameters['videoId']!;
+          final extra = state.extra as Map<String, dynamic>?;
+          return PaymentScreen(
+            courseId: courseId,
+            videoId: videoId,
+            courseTitle: extra?['courseTitle'] ?? 'Course',
+            coursePrice: extra?['coursePrice']?.toDouble() ?? 95.0,
+          );
+        },
+      ),
       // More routes will be added here
     ],
     errorBuilder: (context, state) => Scaffold(
@@ -131,4 +171,3 @@ class AppRouter {
     ),
   );
 }
-

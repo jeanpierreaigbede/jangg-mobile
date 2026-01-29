@@ -15,12 +15,14 @@ class VideoPlayerWidget extends StatefulWidget {
   final String videoUrl;
   final String courseId;
   final String? videoId;
+  final VoidCallback? onVideoCompleted;
 
   const VideoPlayerWidget({
     super.key,
     required this.videoUrl,
     required this.courseId,
     this.videoId,
+    this.onVideoCompleted,
   });
 
   @override
@@ -86,6 +88,9 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
 
   Future<void> _initializePlayer() async {
     try {
+      // Reset completion flag when initializing new video
+      _videoCompletedNotified = false;
+      
       // Use local video if downloaded, otherwise use network URL
       final videoSource = _localVideoPath ?? widget.videoUrl;
       
@@ -93,7 +98,13 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
           ? VideoPlayerController.file(File(_localVideoPath!))
           : VideoPlayerController.networkUrl(Uri.parse(widget.videoUrl));
 
-      await _videoPlayerController!.initialize();
+      // Add timeout for initialization (30 seconds)
+      await _videoPlayerController!.initialize().timeout(
+        const Duration(seconds: 30),
+        onTimeout: () {
+          throw Exception('Video initialization timeout. Please check your internet connection.');
+        },
+      );
 
       _chewieController = ChewieController(
         videoPlayerController: _videoPlayerController!,
@@ -181,11 +192,23 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
     }
   }
 
+  bool _videoCompletedNotified = false;
+
   void _onPositionChanged() {
     if (_videoPlayerController != null &&
         _videoPlayerController!.value.isInitialized) {
       final position = _videoPlayerController!.value.position;
       final duration = _videoPlayerController!.value.duration;
+
+      // Check if video is completed (at least 95% watched)
+      if (duration.inMilliseconds > 0 &&
+          position.inMilliseconds >= duration.inMilliseconds * 0.95 &&
+          !_videoCompletedNotified) {
+        _videoCompletedNotified = true;
+        if (widget.onVideoCompleted != null) {
+          widget.onVideoCompleted!();
+        }
+      }
 
       // Save progress every 5 seconds
       if (position.inSeconds % 5 == 0 && position.inSeconds > 0) {

@@ -129,7 +129,7 @@ class _FeaturedCoursesCarouselState extends State<FeaturedCoursesCarousel> {
           color: Colors.transparent,
           child: InkWell(
             onTap: () {
-              context.push('/course/${course.id}');
+              context.push('/course-intro/${course.id}');
             },
             child: Stack(
               children: [

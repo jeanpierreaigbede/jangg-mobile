@@ -101,6 +101,10 @@ dev_dependencies:
   retrofit_generator: ^9.1.7
   json_serializable: ^6.8.0
   freezed: ^2.5.7
+  
+  # Launcher Icons & Splash Screen
+  flutter_launcher_icons: ^0.13.1
+  flutter_native_splash: ^2.4.1
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -127,3 +131,24 @@ flutter:
 
   # Using google_fonts package instead of bundling fonts
   # Fonts will be loaded dynamically from Google Fonts
+
+# Launcher Icons Configuration
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icons/logo.jpeg"
+  min_sdk_android: 21
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/icons/logo.jpeg"
+
+# Splash Screen Configuration
+flutter_native_splash:
+  color: "#3934eC"
+  image: "assets/icons/logo.jpeg"
+  android: true
+  ios: true
+  android_12:
+    image: "assets/icons/logo.jpeg"
+    color: "#3934eC"
+  android_gravity: center
+  ios_content_mode: center
